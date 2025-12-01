@@ -1,5 +1,5 @@
 const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database');
+const sequelize = require('../config/database'); // IMPORTA SEU SEQUELIZE CONFIG
 
 const Usuario = sequelize.define('Usuario', {
   id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
@@ -9,9 +9,9 @@ const Usuario = sequelize.define('Usuario', {
   perfil: {
     type: DataTypes.STRING,
     allowNull: false,
-    defaultValue: 'aluno',
+    defaultValue: 'usuario',
     validate: {
-      isIn: [['aluno', 'tecnico', 'admin']] // valida apenas esses valores
+      isIn: [['usuario', 'tecnico']] // só permite esses dois
     }
   }
 }, {

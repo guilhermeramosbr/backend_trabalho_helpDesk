@@ -3,7 +3,7 @@ const jwt = require('jsonwebtoken');
 const { Usuario } = require('../models');
 require('dotenv').config();
 
-const perfisValidos = ['aluno', 'tecnico', 'admin'];
+const perfisValidos = ['tecnico', 'usuario'];
 
 module.exports = {
   async register(req, res) {
